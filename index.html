@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h1>WeatherHub</h1>
+                </div>
+                <p class="subtitle">Know the weather anywhere in the world</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="cityInput" class="search-input" placeholder="Search city name..."
+                        autocomplete="off">
+                    <button id="searchBtn" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="suggestions" id="suggestionsList"></div>
+            </div>
+
+            <div class="weather-container">
+                <div class="top-grid">
+                    <section class="current-weather" id="currentWeather">
+                        <div class="loading">
+                            <i class="fas fa-cloud-sun"></i>
+                            <p>Enter a city name to get started</p>
+                        </div>
+                    </section>
+
+                    <section class="map-panel" id="mapPanel">
+                        <div class="panel-heading">
+                            <h2>Map</h2>
+                            <span id="mapLocation">Search a city</span>
+                        </div>
+                        <div class="map-frame">
+                            <div class="map-empty" id="mapEmpty">
+                                <i class="fas fa-location-dot"></i>
+                            </div>
+                            <iframe id="locationMap" title="Searched location map" loading="lazy"></iframe>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="details-grid" id="detailsGrid" style="display: none;">
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-droplets"></i>
+                        </div>
+                        <div class="detail-info">
+                            <p class="detail-label">Humidity</p>
+                            <p class="detail-value" id="humidity">-</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div class="detail-info">
+                            <p class="detail-label">Wind Speed</p>
+                            <p class="detail-value" id="windSpeed">-</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="detail-info">
+                            <p class="detail-label">Visibility</p>
+                            <p class="detail-value" id="visibility">-</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-gauge"></i>
+                        </div>
+                        <div class="detail-info">
+                            <p class="detail-label">Pressure</p>
+                            <p class="detail-value" id="pressure">-</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="detail-info">
+                            <p class="detail-label">Feels Like</p>
+                            <p class="detail-value" id="feelsLike">-</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div class="detail-info">
+                            <p class="detail-label">Cloudiness</p>
+                            <p class="detail-value" id="cloudiness">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="forecast-section" id="forecastSection" style="display: none;">
+                    <h2 class="section-title">5-Day Forecast</h2>
+                    <div class="forecast-container" id="forecastContainer"></div>
+                </section>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage" style="display: none;"></div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 WeatherHub. Powered by Open-Meteo and OpenStreetMap</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
